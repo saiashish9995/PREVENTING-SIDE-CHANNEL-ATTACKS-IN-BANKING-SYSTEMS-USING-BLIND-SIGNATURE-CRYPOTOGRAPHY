@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}CipherBank Shield | Local Banking Security Demo{% endblock %}
+
+{% block content %}
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Banking Security Project</p>
+        <h1>Preventing side-channel attacks with blind signature cryptography and privacy-safe authentication.</h1>
+        <p class="hero-text">
+          This fully local Flask system simulates a next-generation banking stack with encrypted identity capture,
+          blind-signature validation, timing-attack countermeasures, simulated UPI transactions, and webcam-based LBPH verification.
+        </p>
+        <div class="hero-actions">
+          <a href="{{ url_for('auth.register') }}" class="button button-primary">Create Secure Account</a>
+          <a href="{{ url_for('auth.login') }}" class="button button-secondary">Open Demo Dashboard</a>
+        </div>
+        <div class="hero-metrics">
+          <article>
+            <strong>100%</strong>
+            <span>Local runtime</span>
+          </article>
+          <article>
+            <strong>AES-GCM</strong>
+            <span>Client-generated key flow</span>
+          </article>
+          <article>
+            <strong>LBPH</strong>
+            <span>Descriptor-matching face verification</span>
+          </article>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="glass-card showcase-card">
+          <div class="status-row">
+            <span class="status-dot"></span>
+            <span>Secure local stack active</span>
+          </div>
+          <h2>Defense Layers</h2>
+          <ul class="feature-list">
+            <li>Blind-signed Aadhaar and DOB commitment without backend plaintext exposure</li>
+            <li>Input padding, SHA-256 pre-hashing, minimum response windows, and jitter masking</li>
+            <li>Haar cascade face detection with LBPH descriptor verification and perturbation robustness bank</li>
+            <li>Separate secure and insecure audit trails for demonstration and comparison</li>
+          </ul>
+          <div class="token-preview">
+            <span>Identity proof</span>
+            <code>rsa-blind://commitment/7bf1...9c2e</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Feature Surface</p>
+        <h2>Every major requirement is represented in the local demo workflow.</h2>
+      </div>
+      <div class="card-grid">
+        <article class="info-card">
+          <h3>Privacy-Preserving Identity</h3>
+          <p>Aadhaar and DOB are encrypted in the browser with AES-GCM, then bound to a blind-signed commitment that the server can verify without plaintext access.</p>
+        </article>
+        <article class="info-card">
+          <h3>Secure Payments</h3>
+          <p>Transactions use a simulated UPI flow with amount-based risk scoring, encrypted identity token checks, and status cues for each payment stage.</p>
+        </article>
+        <article class="info-card">
+          <h3>Biometric Step-Up</h3>
+          <p>High-value transfers require live webcam capture. Haar cascades isolate the face and LBPH descriptors compare against the enrolled privacy-preserving template bank.</p>
+        </article>
+        <article class="info-card">
+          <h3>Side-Channel Resistance</h3>
+          <p>Timing-sensitive routes enforce minimum response profiles, padded inputs, SHA-256 pre-hashing, and cleanly separated secure versus insecure logging modes.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section content-section-alt" id="architecture">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Architecture</p>
+        <h2>Built for local execution, college-safe simulation, and clear demonstrability.</h2>
+      </div>
+      <div class="timeline-grid">
+        <article class="timeline-card">
+          <span>01</span>
+          <h3>Client-side protection</h3>
+          <p>The browser pads, hashes, blinds, and encrypts identity details before the backend receives anything sensitive.</p>
+        </article>
+        <article class="timeline-card">
+          <span>02</span>
+          <h3>Blind signature issuance</h3>
+          <p>The server signs the blinded digest with an RSA private key and returns a valid privacy token without seeing the hidden values.</p>
+        </article>
+        <article class="timeline-card">
+          <span>03</span>
+          <h3>Transaction orchestration</h3>
+          <p>Flask and SQLite manage accounts, audit logs, and simulated UPI transfers while keeping identity information encrypted at rest.</p>
+        </article>
+        <article class="timeline-card">
+          <span>04</span>
+          <h3>Step-up verification</h3>
+          <p>High-value transactions demand webcam-based biometric verification against an LBPH descriptor bank augmented with perturbation variants.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+{% endblock %}

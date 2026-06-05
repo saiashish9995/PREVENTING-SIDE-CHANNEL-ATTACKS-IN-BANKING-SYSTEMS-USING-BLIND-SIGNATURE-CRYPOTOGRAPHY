@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Register | CipherBank Shield{% endblock %}
+
+{% block content %}
+  <section class="auth-shell">
+    <div class="container auth-grid auth-grid-wide">
+      <div class="auth-copy">
+        <p class="eyebrow">Identity Onboarding</p>
+        <h1>Create a privacy-preserving banking profile.</h1>
+        <p>
+          The browser handles padding, SHA-256 hashing, RSA blinding, blind-signature unblinding, and AES-GCM encryption
+          before the registration request reaches Flask.
+        </p>
+        <div class="mini-panel">
+          <strong>Local simulation notes</strong>
+          <p>Use only sample Aadhaar numbers and sample dates of birth. The app is intentionally designed for fake data and simulated UPI transactions.</p>
+        </div>
+      </div>
+      <div class="glass-card auth-card auth-card-wide">
+        <h2>Secure Registration</h2>
+        <form id="registration-form" class="form-grid form-grid-two">
+          <label>
+            <span>Full Name</span>
+            <input type="text" name="full_name" placeholder="Aanya Rao" required>
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" placeholder="aanya@cipherbank.local" required>
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" name="password" minlength="8" placeholder="Minimum 8 characters" required>
+          </label>
+          <label>
+            <span>UPI Handle</span>
+            <input type="text" name="upi_handle" placeholder="aanya@bank" required>
+          </label>
+          <label>
+            <span>UPI PIN</span>
+            <input type="password" name="upi_pin" inputmode="numeric" maxlength="4" placeholder="4 digits" required>
+          </label>
+          <label>
+            <span>Privacy Passphrase</span>
+            <input type="password" name="vault_passphrase" minlength="8" placeholder="Used only in your browser for AES-GCM" required>
+          </label>
+          <label>
+            <span>Sample Aadhaar Number</span>
+            <input type="text" name="aadhaar" inputmode="numeric" placeholder="123412341234" required>
+          </label>
+          <label>
+            <span>Date of Birth</span>
+            <input type="date" name="dob" required>
+          </label>
+          <div class="form-footprint">
+            <div>
+              <span class="footprint-label">Protection chain</span>
+              <p>Padding -> SHA-256 -> Blinding -> Blind Signature -> AES-GCM</p>
+            </div>
+            <button type="submit" class="button button-primary button-wide">Create Secure Profile</button>
+          </div>
+        </form>
+        <div id="registration-status" class="inline-status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block page_scripts %}
+  <script src="{{ url_for('static', filename='js/register.js') }}" defer></script>
+{% endblock %}

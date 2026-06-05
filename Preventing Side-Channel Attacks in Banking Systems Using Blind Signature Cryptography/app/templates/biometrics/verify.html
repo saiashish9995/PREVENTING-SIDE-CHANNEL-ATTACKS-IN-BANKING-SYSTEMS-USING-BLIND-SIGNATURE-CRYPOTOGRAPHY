@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Verify Transaction | CipherBank Shield{% endblock %}
+
+{% block content %}
+  <section class="dashboard-shell">
+    <div class="container biometric-layout">
+      <div class="page-intro">
+        <div>
+          <p class="eyebrow">Step-Up Verification</p>
+          <h1>Approve {{ transaction.reference_code }} with live face verification.</h1>
+          <p>This high-value transfer for {{ transaction.amount|currency }} remains pending until your live webcam capture matches the enrolled LBPH descriptor bank.</p>
+        </div>
+      </div>
+      <div class="biometric-grid">
+        <div class="glass-card camera-card">
+          <video id="camera-feed" autoplay muted playsinline></video>
+          <canvas id="capture-canvas" hidden></canvas>
+          <div class="camera-actions">
+            <button type="button" id="start-camera" class="button button-secondary">Start Camera</button>
+            <button type="button" id="verify-face" class="button button-primary" data-reference="{{ transaction.reference_code }}">Verify Transaction</button>
+          </div>
+          <p class="camera-hint">Receiver: {{ transaction.receiver_name }} | {{ transaction.receiver_upi }}</p>
+        </div>
+        <div class="glass-card side-panel">
+          <h2>Verification guardrails</h2>
+          <ul class="feature-list compact-list">
+            <li>Identity commitment must already pass blind-signature verification</li>
+            <li>Face quality is checked before descriptor matching</li>
+            <li>The best similarity score must clear the configured threshold</li>
+            <li>All verification attempts are written to the secure audit trail</li>
+          </ul>
+          <div id="biometric-status" class="inline-status"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block page_scripts %}
+  <script src="{{ url_for('static', filename='js/biometric.js') }}" defer></script>
+{% endblock %}

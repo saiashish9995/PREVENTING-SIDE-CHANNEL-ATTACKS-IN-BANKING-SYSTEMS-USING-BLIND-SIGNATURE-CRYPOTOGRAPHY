@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Security Lab | CipherBank Shield{% endblock %}
+
+{% block content %}
+  <section class="dashboard-shell">
+    <div class="container">
+      <div class="page-intro">
+        <div>
+          <p class="eyebrow">Security Lab</p>
+          <h1>Compare secure and insecure logging behavior.</h1>
+          <p>This page exists only for demonstration so you can show how plaintext exposure differs from protected logging in a controlled local environment.</p>
+        </div>
+      </div>
+      <div class="dashboard-grid">
+        <section class="glass-card">
+          <div class="section-card-header">
+            <div>
+              <p class="section-kicker">Controlled Demo Input</p>
+              <h2>Generate a log entry</h2>
+            </div>
+          </div>
+          <form id="security-lab-form" class="form-grid form-grid-two">
+            <label>
+              <span>Sample Aadhaar</span>
+              <input type="text" name="sample_aadhaar" placeholder="123412341234" required>
+            </label>
+            <label>
+              <span>Sample DOB</span>
+              <input type="date" name="sample_dob" required>
+            </label>
+            <div class="segmented-control span-two">
+              <button type="button" class="segment active" data-channel="secure">Secure Log</button>
+              <button type="button" class="segment" data-channel="insecure">Insecure Log</button>
+            </div>
+            <input type="hidden" name="channel" value="secure">
+            <button type="submit" class="button button-primary button-wide">Write Demo Entry</button>
+          </form>
+          <div id="security-lab-status" class="inline-status"></div>
+        </section>
+
+        <section class="glass-card">
+          <div class="section-card-header">
+            <div>
+              <p class="section-kicker">Latest Logs</p>
+              <h2>Channel comparison</h2>
+            </div>
+          </div>
+          <div class="log-columns">
+            <div>
+              <h3>Secure</h3>
+              <div class="log-list">
+                {% for entry in secure_logs %}
+                  <article class="log-card">
+                    <strong>{{ entry.event_type }}</strong>
+                    <span>{{ entry.created_at.strftime('%d %b %Y %H:%M:%S') }}</span>
+                    <code>{{ entry.payload }}</code>
+                  </article>
+                {% else %}
+                  <p class="empty-row">No secure log entries yet.</p>
+                {% endfor %}
+              </div>
+            </div>
+            <div>
+              <h3>Insecure</h3>
+              <div class="log-list">
+                {% for entry in insecure_logs %}
+                  <article class="log-card warning">
+                    <strong>{{ entry.event_type }}</strong>
+                    <span>{{ entry.created_at.strftime('%d %b %Y %H:%M:%S') }}</span>
+                    <code>{{ entry.payload }}</code>
+                  </article>
+                {% else %}
+                  <p class="empty-row">No insecure demo entries yet.</p>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block page_scripts %}
+  <script src="{{ url_for('static', filename='js/security_lab.js') }}" defer></script>
+{% endblock %}

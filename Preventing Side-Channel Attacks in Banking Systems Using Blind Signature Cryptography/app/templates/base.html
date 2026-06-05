@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}CipherBank Shield{% endblock %}</title>
+    <meta
+      name="description"
+      content="Local-first banking security demo with blind signatures, side-channel protection, biometric verification, and secure transaction handling."
+    >
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    {% block extra_head %}{% endblock %}
+  </head>
+  <body class="{% block body_class %}{% endblock %}">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <header class="site-header">
+      <div class="container shell-header">
+        <a href="{{ url_for('main.home') }}" class="brand-mark">
+          <span class="brand-pill">CB</span>
+          <span>
+            <strong>CipherBank Shield</strong>
+            <small>Blind-signature banking demo</small>
+          </span>
+        </a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-label="Open navigation">
+          <span></span>
+          <span></span>
+        </button>
+        <nav class="site-nav" data-nav>
+          {% if current_user.is_authenticated %}
+            <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('payments.new_payment') }}">Payments</a>
+            <a href="{{ url_for('biometrics.enroll_face') }}">Biometrics</a>
+            <a href="{{ url_for('main.identity_vault') }}">Identity Vault</a>
+            <a href="{{ url_for('main.security_lab') }}">Security Lab</a>
+            <a href="{{ url_for('auth.logout') }}" class="nav-cta">Logout</a>
+          {% else %}
+            <a href="{{ url_for('main.home') }}#features">Features</a>
+            <a href="{{ url_for('main.home') }}#architecture">Architecture</a>
+            <a href="{{ url_for('auth.login') }}">Login</a>
+            <a href="{{ url_for('auth.register') }}" class="nav-cta">Start Secure Demo</a>
+          {% endif %}
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="flash-stack">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endwith %}
+      </div>
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <strong>CipherBank Shield</strong>
+          <p>Built locally with Flask, SQLite, blind signatures, AES-GCM, Haar cascades, and LBPH descriptors.</p>
+        </div>
+        <div>
+          <span class="footer-label">Demo scope</span>
+          <p>Simulated Aadhaar, simulated UPI rail, local-only storage, and college-project-safe workflows.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+    {% block page_scripts %}{% endblock %}
+  </body>
+</html>

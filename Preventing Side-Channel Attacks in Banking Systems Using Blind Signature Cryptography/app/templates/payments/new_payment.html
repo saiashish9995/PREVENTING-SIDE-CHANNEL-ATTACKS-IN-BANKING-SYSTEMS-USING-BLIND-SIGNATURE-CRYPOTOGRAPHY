@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}New Payment | CipherBank Shield{% endblock %}
+
+{% block content %}
+  <section class="dashboard-shell">
+    <div class="container narrow-container">
+      <div class="page-intro">
+        <div>
+          <p class="eyebrow">Simulated UPI Payment</p>
+          <h1>Create a protected transaction.</h1>
+          <p>Transfers at or above Rs. {{ high_value_threshold|int }} automatically require webcam-based biometric verification.</p>
+        </div>
+      </div>
+      <div class="glass-card form-card">
+        <form method="post" class="form-grid form-grid-two">
+          <label>
+            <span>Receiver Name</span>
+            <input type="text" name="receiver_name" placeholder="Merchant or beneficiary" required>
+          </label>
+          <label>
+            <span>Receiver UPI</span>
+            <input type="text" name="receiver_upi" placeholder="merchant@bank" required>
+          </label>
+          <label>
+            <span>Amount</span>
+            <input type="number" min="1" step="0.01" name="amount" placeholder="2500" required>
+          </label>
+          <label>
+            <span>UPI PIN</span>
+            <input type="password" name="upi_pin" inputmode="numeric" maxlength="4" placeholder="4 digits" required>
+          </label>
+          <label class="span-two">
+            <span>Note</span>
+            <input type="text" name="note" placeholder="Quarterly subscription or transfer note">
+          </label>
+          <div class="form-footprint">
+            <div>
+              <span class="footprint-label">Risk handling</span>
+              <p>Low and elevated transfers complete immediately. High-value transfers pause for live face verification.</p>
+            </div>
+            <button type="submit" class="button button-primary button-wide">Submit Payment</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+{% endblock %}

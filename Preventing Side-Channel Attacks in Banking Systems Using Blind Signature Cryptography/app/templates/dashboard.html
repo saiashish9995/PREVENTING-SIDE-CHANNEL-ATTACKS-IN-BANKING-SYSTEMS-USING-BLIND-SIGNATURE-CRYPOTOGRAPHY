@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | CipherBank Shield{% endblock %}
+
+{% block content %}
+  <section class="dashboard-shell">
+    <div class="container">
+      <div class="page-intro">
+        <div>
+          <p class="eyebrow">Operations Dashboard</p>
+          <h1>Welcome, {{ current_user.full_name.split(' ')[0] }}.</h1>
+          <p>Your identity commitment is blind-signed, your secure vault is encrypted, and biometric step-up is {% if current_user.has_face_enrollment %}ready{% else %}waiting for enrollment{% endif %}.</p>
+        </div>
+        <div class="intro-actions">
+          <a href="{{ url_for('payments.new_payment') }}" class="button button-primary">Make Payment</a>
+          <a href="{{ url_for('biometrics.enroll_face') }}" class="button button-secondary">Manage Biometrics</a>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span>Transactions</span>
+          <strong>{{ total_transactions }}</strong>
+          <small>{{ successful_transactions }} successful</small>
+        </article>
+        <article class="stat-card">
+          <span>Privacy Token</span>
+          <strong>Verified</strong>
+          <small>{{ current_user.aadhaar_mask }} | {{ current_user.dob_mask }}</small>
+        </article>
+        <article class="stat-card">
+          <span>Secure Logs</span>
+          <strong>{{ secure_log_count }}</strong>
+          <small>{{ insecure_log_count }} insecure demo entries</small>
+        </article>
+        <article class="stat-card">
+          <span>Biometric State</span>
+          <strong>{% if current_user.has_face_enrollment %}Enrolled{% else %}Pending{% endif %}</strong>
+          <small>Threshold: Rs. {{ high_value_threshold|int }} and above</small>
+        </article>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="glass-card">
+          <div class="section-card-header">
+            <div>
+              <p class="section-kicker">Account Trust Fabric</p>
+              <h2>Privacy and security posture</h2>
+            </div>
+          </div>
+          <div class="trust-grid">
+            <div class="trust-item">
+              <span class="trust-label">Blind Signature</span>
+              <strong>Active</strong>
+              <p>Server validates your identity commitment without storing raw Aadhaar or DOB.</p>
+            </div>
+            <div class="trust-item">
+              <span class="trust-label">AES-GCM Vault</span>
+              <strong>Encrypted</strong>
+              <p>Identity details remain in ciphertext until you unlock them locally with your privacy passphrase.</p>
+            </div>
+            <div class="trust-item">
+              <span class="trust-label">Face Verification</span>
+              <strong>{% if current_user.has_face_enrollment %}Ready{% else %}Not enrolled{% endif %}</strong>
+              <p>High-value transfers trigger live Haar cascade detection and LBPH descriptor matching.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="glass-card">
+          <div class="section-card-header">
+            <div>
+              <p class="section-kicker">Recent Activity</p>
+              <h2>Transaction timeline</h2>
+            </div>
+            <a href="{{ url_for('payments.new_payment') }}" class="text-link">New transfer</a>
+          </div>
+          <div class="table-shell">
+            <table>
+              <thead>
+                <tr>
+                  <th>Reference</th>
+                  <th>Receiver</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for transaction in transactions %}
+                  <tr>
+                    <td>{{ transaction.reference_code }}</td>
+                    <td>{{ transaction.receiver_upi }}</td>
+                    <td>{{ transaction.amount|currency }}</td>
+                    <td><span class="badge badge-{{ transaction.status|replace('_', '-') }}">{{ transaction.status|replace('_', ' ') }}</span></td>
+                  </tr>
+                {% else %}
+                  <tr>
+                    <td colspan="4" class="empty-row">No transactions yet. Start with a secure simulated UPI payment.</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+{% endblock %}

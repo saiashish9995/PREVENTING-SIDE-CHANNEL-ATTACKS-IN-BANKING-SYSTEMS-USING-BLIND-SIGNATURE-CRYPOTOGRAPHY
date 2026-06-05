@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Identity Vault | CipherBank Shield{% endblock %}
+
+{% block content %}
+  <section class="dashboard-shell">
+    <div class="container vault-grid">
+      <div class="page-intro">
+        <div>
+          <p class="eyebrow">Client-Side Vault</p>
+          <h1>Decrypt your identity bundle locally.</h1>
+          <p>Your encrypted identity record is stored in SQLite, but this page only unlocks it in the browser using your privacy passphrase.</p>
+        </div>
+      </div>
+      <div class="glass-card vault-card">
+        <div class="vault-summary">
+          <div>
+            <span class="footprint-label">Stored identity</span>
+            <h2>{{ current_user.aadhaar_mask }} / {{ current_user.dob_mask }}</h2>
+          </div>
+          <div class="token-preview">
+            <span>Commitment</span>
+            <code>{{ current_user.identity_commitment_hash[:18] }}...</code>
+          </div>
+        </div>
+        <div
+          id="vault-payload"
+          data-ciphertext="{{ current_user.encrypted_identity }}"
+          data-iv="{{ current_user.identity_iv }}"
+          data-salt="{{ current_user.identity_salt }}"
+          data-signature="{{ current_user.blind_signature }}"
+          data-commitment="{{ current_user.identity_commitment_hash }}"
+        ></div>
+        <form id="vault-form" class="form-grid">
+          <label>
+            <span>Privacy Passphrase</span>
+            <input type="password" name="vault_passphrase" minlength="8" placeholder="Enter the passphrase used during registration" required>
+          </label>
+          <button type="submit" class="button button-primary button-wide">Unlock Locally</button>
+        </form>
+        <div id="vault-status" class="inline-status"></div>
+        <div id="vault-output" class="vault-output" hidden>
+          <div class="vault-item">
+            <span>Aadhaar</span>
+            <strong data-field="aadhaar"></strong>
+          </div>
+          <div class="vault-item">
+            <span>Date of Birth</span>
+            <strong data-field="dob"></strong>
+          </div>
+          <div class="vault-item">
+            <span>Nonce</span>
+            <strong data-field="nonce"></strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block page_scripts %}
+  <script src="{{ url_for('static', filename='js/vault.js') }}" defer></script>
+{% endblock %}

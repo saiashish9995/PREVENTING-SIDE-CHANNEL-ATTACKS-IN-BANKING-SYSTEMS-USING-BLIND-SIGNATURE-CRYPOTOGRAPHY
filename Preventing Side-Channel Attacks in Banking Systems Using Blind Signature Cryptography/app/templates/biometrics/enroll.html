@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Biometric Enrollment | CipherBank Shield{% endblock %}
+
+{% block content %}
+  <section class="dashboard-shell">
+    <div class="container biometric-layout">
+      <div class="page-intro">
+        <div>
+          <p class="eyebrow">Webcam Enrollment</p>
+          <h1>Build your local LBPH face template bank.</h1>
+          <p>We capture multiple frames, detect the face with a Haar cascade, then generate LBPH descriptors and perturbation variants for robust verification.</p>
+        </div>
+      </div>
+      <div class="biometric-grid">
+        <div class="glass-card camera-card">
+          <video id="camera-feed" autoplay muted playsinline></video>
+          <canvas id="capture-canvas" hidden></canvas>
+          <div class="camera-actions">
+            <button type="button" id="start-camera" class="button button-secondary">Start Camera</button>
+            <button type="button" id="capture-enrollment" class="button button-primary">Capture Enrollment Set</button>
+          </div>
+          <p class="camera-hint">Capture at least 5 frames with different expressions and small head movements for a stronger robust template bank.</p>
+        </div>
+        <div class="glass-card side-panel">
+          <h2>Enrollment checklist</h2>
+          <ul class="feature-list compact-list">
+            <li>Use steady lighting and keep your face centered</li>
+            <li>Remove heavy background clutter when possible</li>
+            <li>The app stores only descriptors, not a reusable photo gallery</li>
+            <li>Perturbed variants are generated locally for adversarial robustness testing</li>
+          </ul>
+          <div id="biometric-status" class="inline-status" data-next-url="{{ next_url or url_for('main.dashboard') }}"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block page_scripts %}
+  <script src="{{ url_for('static', filename='js/biometric.js') }}" defer></script>
+{% endblock %}
